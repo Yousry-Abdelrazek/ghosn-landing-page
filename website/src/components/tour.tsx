@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import type { Content } from "@/content";
+import { withBase } from "@/base";
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
 const STEP_MS = 2000;
@@ -138,7 +139,7 @@ export function Tour({ c, lang }: { c: Content["tour"]; lang: "ar" | "en" }) {
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={t.key}
-                src={`/screens/${t.key}-${lang}.webp`}
+                src={withBase(`/screens/${t.key}-${lang}.webp`)}
                 alt={on === i ? t.t : ""}
                 aria-hidden={on !== i}
                 width={2400}

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
 import { content, type Lang } from "@/content";
+import { withBase } from "@/base";
 
 export const viewport: Viewport = { themeColor: "#f6f6f3", width: "device-width", initialScale: 1 };
 
@@ -12,7 +13,9 @@ export function metaFor(lang: Lang): Metadata {
     metadataBase: site ? new URL(site) : undefined,
     title: m.title,
     description: m.description,
-    icons: { icon: "/icon.png" },
+    // metadataBase resolves og/alternate URLs; the icon stays relative, so it
+    // needs the base path explicitly.
+    icons: { icon: withBase("/icon.png") },
     alternates: { languages: { ar: "/", en: "/en/" } },
     openGraph: { title: m.title, description: m.description, images: [`/screens/dashboard-${lang}.webp`], locale: lang === "ar" ? "ar_SA" : "en_US", type: "website" },
   };

@@ -34,3 +34,17 @@ npm run build
 
 - `NEXT_PUBLIC_SITE_URL` makes shared links show the preview image correctly.
 - A button shows only for the contact method that is set.
+
+## Deployment to GitHub Pages
+
+`.github/workflows/deploy-pages.yml` builds the site and deploys it to
+GitHub Pages on every push to `main`. It is served at:
+
+```
+https://yousry-abdelrazek.github.io/ghosn-landing-page/
+```
+
+Because Pages hosts the site under a sub-path, the workflow builds with
+`NEXT_PUBLIC_BASE_PATH=/ghosn-landing-page`. Source code routes absolute
+paths through `withBase()` (`website/src/base.ts`); a custom domain or
+domain-root host needs no base path and nothing changes.

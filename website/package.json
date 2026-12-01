@@ -1,0 +1,26 @@
+{
+  "name": "ghosn-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ghosn public website (static, no sign-in). Built to out/ with `npm run build`.",
+  "scripts": {
+    "dev": "next dev -p 3200",
+    "build": "next build",
+    "preview": "npx --yes serve@14.2.4 out -l 3201",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.7",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

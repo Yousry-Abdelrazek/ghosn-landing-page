@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+/* The same colours and font as the Ghosn app, so the site looks like the product. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-st-green: var(--st-green);
+  --color-st-green-bg: var(--st-green-bg);
+  --color-st-green-fill: var(--st-green-fill);
+  --color-st-yellow-fill: var(--st-yellow-fill);
+  --color-st-red-fill: var(--st-red-fill);
+  --color-st-red: var(--st-red);
+  --color-st-red-bg: var(--st-red-bg);
+  --color-st-yellow: var(--st-yellow);
+  --color-st-yellow-bg: var(--st-yellow-bg);
+  --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: 0 1px 2px rgb(24 28 24 / 0.04), 0 4px 16px -10px rgb(24 28 24 / 0.10);
+  --shadow-float: 0 12px 28px -14px rgb(24 28 24 / 0.18), 0 2px 6px -2px rgb(24 28 24 / 0.06);
+}
+
+:root {
+  --background: #f6f6f3;
+  --foreground: #1c2b20;
+  --ink: #1d5a2c;
+  --card: #ffffff;
+  --primary: #2b7f35;
+  --primary-foreground: #ffffff;
+  --muted: #f0f0ec;
+  --muted-foreground: #5f6f63;
+  --border: #e5e6e0;
+  --brand-soft: #e9f6e2;
+  --st-green: #1f7a3a;
+  --st-green-bg: #e3f4e6;
+  --st-green-fill: #34a853;
+  --st-yellow: #8a5a00;
+  --st-yellow-bg: #fdf3d4;
+  --st-yellow-fill: #e8a913;
+  --st-red: #c4321f;
+  --st-red-bg: #fde8e4;
+  --st-red-fill: #e2483a;
+  --st-none: #66726b;
+  --st-none-bg: #edf1ee;
+  --st-none-fill: #8e9a92;
+  --hatch: #ffffff;
+}
+
+* { border-color: var(--border); }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 45%, transparent); outline-offset: 2px; border-radius: 8px; }
+
+/* The landing page's one orchestrated moment: in the hero field, one red
+   greenhouse goes through the product's own story (scouted, decided, sprayed,
+   back below the threshold) while the log beside it writes itself. Plays once;
+   people who ask for reduced motion see the end state straight away. */
+
+.lp-field {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 12px);
+}
+
+.lp-tunnel {
+  aspect-ratio: 5 / 4;
+  border-radius: 50% 50% 0.4rem 0.4rem / 46% 46% 0.4rem 0.4rem;
+  border: 2px solid transparent;
+  position: relative;
+}
+
+/* ribs of the tunnel */
+.lp-tunnel::after {
+  content: "";
+  position: absolute;
+  inset: 22% 30% 0;
+  border-inline: 1.5px solid currentColor;
+  opacity: 0.28;
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+}
+
+.lp-green { background: var(--st-green-bg); border-color: color-mix(in srgb, var(--st-green-fill) 80%, transparent); color: var(--st-green); }
+.lp-yellow { background: var(--st-yellow-bg); border-color: color-mix(in srgb, var(--st-yellow-fill) 80%, transparent); color: var(--st-yellow); }
+.lp-red { background: var(--st-red-bg); border-color: color-mix(in srgb, var(--st-red-fill) 80%, transparent); color: var(--st-red); }
+.lp-none {
+  background-image: repeating-linear-gradient(135deg, var(--st-none-bg) 0 5px, var(--hatch) 5px 9px);
+  border-color: color-mix(in srgb, var(--st-none-fill) 45%, transparent);
+  color: var(--st-none);
+}
+
+.lp-focus {
+  /* end state: back below the threshold */
+  background: var(--st-green-bg);
+  border-color: var(--st-green-fill);
+  color: var(--st-green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--st-green-fill) 25%, transparent);
+}
+
+.lp-mist {
+  position: absolute;
+  inset: -10%;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.lp-line { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lp-focus {
+    animation:
+      lp-plant 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+      lp-story 6.2s linear both;
+    animation-delay: calc(var(--i, 0) * 18ms), 0s;
+  }
+  .lp-mist {
+    background: radial-gradient(circle, color-mix(in srgb, var(--primary) 30%, transparent) 0 40%, transparent 70%);
+    animation: lp-mist 1.4s ease-out 3.1s both;
+  }
+  .lp-line {
+    animation: lp-rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--n, 0) * 90ms);
+  }
+}
+
+@keyframes lp-plant {
+  from { opacity: 0; transform: translateY(8px) scale(0.85); }
+}
+
+/* red while it is found and decided, sprayed, then green after the follow-up */
+@keyframes lp-story {
+  0%, 74% {
+    background: var(--st-red-bg);
+    border-color: var(--st-red-fill);
+    color: var(--st-red);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--st-red-fill) 22%, transparent);
+  }
+  84%, 100% {
+    background: var(--st-green-bg);
+    border-color: var(--st-green-fill);
+    color: var(--st-green);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--st-green-fill) 25%, transparent);
+  }
+}
+
+@keyframes lp-mist {
+  0% { opacity: 0; transform: scale(0.6); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+@keyframes lp-rise {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* Plan headers: one tunnel per branch the plan allows. */
+.lp-plan-tunnels {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 34px;
+}
+.lp-plan-tunnels > span {
+  width: 26px;
+  height: 22px;
+  border-radius: 50% 50% 3px 3px / 60% 60% 3px 3px;
+  background: var(--st-green-bg);
+  border: 1.5px solid color-mix(in srgb, var(--st-green-fill) 60%, transparent);
+}
+
+/* ---------- interactive parts ---------- */
+.lp-tunnel { appearance: none; padding: 0; font: inherit; }
+.lp-sel { box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 35%, transparent); }
+.lp-spray { background: radial-gradient(circle, color-mix(in srgb, var(--primary) 35%, transparent) 0 40%, transparent 70%); }
+
+/* the day, scene by scene */
+.lp-scene { position: absolute; inset: 24px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.45s ease, transform 0.45s ease; }
+.lp-scene-on { opacity: 1; transform: none; pointer-events: auto; }
+.lp-cell { transition: opacity 0.35s ease var(--d, 0ms), transform 0.35s ease var(--d, 0ms); }
+.lp-cell:not(.lp-cell-on) { opacity: 0.2; transform: scale(0.85); }
+.lp-stock { width: 82%; transition: width 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s; }
+.lp-stock-on { width: 58%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lp-spray { animation: lp-mist 1.1s ease-out both; }
+  .lp-bob { animation: lp-bob 5s ease-in-out 1.5s infinite; }
+  .lp-bob-fast { animation: lp-bob 0.9s ease-in-out infinite; }
+  .lp-dot { animation: lp-dot 1s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-scene, .lp-cell, .lp-stock { transition: none; }
+}
+@keyframes lp-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-2deg); } }
+@keyframes lp-dot { 0%, 100% { transform: translateY(0); opacity: 0.5; } 50% { transform: translateY(-4px); opacity: 1; } }
+
+/* bars that fill when their scene comes in; tunnels that recolour between views */
+.lp-bar { width: 0; transition: width 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms); }
+.lp-bar-on { width: var(--w); }
+.lp-recolor { transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease, transform 0.2s ease; transition-delay: calc(var(--i, 0) * 12ms); }
+@media (prefers-reduced-motion: reduce) { .lp-bar, .lp-recolor { transition: none; } }
+
+/* the tour's "next tab" bar */
+.lp-progress { transform-origin: right; animation-name: lp-progress; animation-timing-function: linear; animation-fill-mode: both; }
+[dir="ltr"] .lp-progress { transform-origin: left; }
+@keyframes lp-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* the day: the sky changes colour, the sun moves along its arc */
+.lp-sky { transition: opacity 0.7s ease; }
+.lp-sun { transition: inset-inline-start 1.1s cubic-bezier(0.45, 0, 0.25, 1), top 1.1s cubic-bezier(0.45, 0, 0.25, 1), background-color 0.7s ease, box-shadow 0.7s ease; }
+[dir="rtl"] .lp-sun { translate: 50% -50%; }
+@media (prefers-reduced-motion: reduce) { .lp-sky, .lp-sun { transition: none; } }
+
+/* data moving between Ghosn and the ERP: "out" flows from Ghosn's side to the ERP, "in" the other way */
+.lp-flow::after { content: ""; position: absolute; top: 0; bottom: 0; width: 34%; border-radius: 9999px; background: var(--primary); inset-inline-start: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .lp-flow-out::after { animation: lp-flow-out 2.2s ease-in-out infinite; }
+  .lp-flow-in::after { animation: lp-flow-in 2.2s ease-in-out infinite; }
+}
+@keyframes lp-flow-out { from { inset-inline-start: 0; } to { inset-inline-start: 66%; } }
+@keyframes lp-flow-in { from { inset-inline-start: 66%; } to { inset-inline-start: 0; } }
+.lp-person { transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease, border-color 0.4s ease; }
+@media (prefers-reduced-motion: reduce) { .lp-person { transition: none; } }

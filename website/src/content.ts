@@ -1,0 +1,282 @@
+/** All the words on the site, in plain language for farm owners and managers.
+ * The whole farm, not only pest control: production, harvest, irrigation,
+ * store, workers and quality get the same room. */
+
+export type Lang = "ar" | "en";
+export type ViewKey = "production" | "harvest" | "irrigation" | "pests";
+export type Tone = "g" | "y" | "r" | "n";
+
+export const content = {
+  ar: {
+    meta: {
+      title: "غُصن: إدارة الصوب",
+      description: "الإنتاج والحصاد والري والمخزن والعمال ووقاية النبات في صوباتك، في نظام واحد على الويب وعلى هاتف المهندس.",
+    },
+    nav: { tour: "جولة في النظام", how: "يوم في المزرعة", phone: "تطبيق الهاتف", ai: "غُصن AI", plans: "الباقات", demo: "اطلب عرضًا", otherLang: "English", otherHref: "/en/" },
+    hero: {
+      title: "مزرعتك كلها في شاشة واحدة",
+      lead: "غُصن يدير صوباتك من الزراعة حتى الحصاد: الإنتاج، الري والتسميد، المخزن، العمال، الجودة ووقاية النبات. من مكتبك ومن هاتف المهندس داخل المزرعة.",
+      demo: "اطلب عرضًا تجريبيًا",
+      tour: "شاهد النظام",
+      facts: ["عربي وإنجليزي", "تطبيق هاتف للمهندس", "بياناتك خاصة بك"],
+      viewBy: "اعرض الصوبات حسب",
+      tap: "اضغط أي صوبة",
+      fieldLabel: "صوبات المزرعة",
+      mascotAlt: "غُصن، روبوت المزرعة",
+      views: {
+        production: {
+          label: "الإنتاج",
+          tones: { g: "على الخطة", y: "أقل قليلًا من الخطة", r: "متأخرة عن الخطة", n: "بلا دورة زراعة" },
+          crops: ["طماطم", "خيار", "فلفل", "باذنجان"],
+          stages: ["إزهار", "إثمار", "حصاد"],
+          stage: "مرحلة",
+          ofPlan: "من الخطة",
+          empty: "جاهزة لدورة جديدة",
+        },
+        harvest: {
+          label: "الحصاد",
+          tones: { g: "حُصدت هذا الأسبوع", y: "حصاد أقل من المعتاد", r: "حصاد متوقف", n: "لم يبدأ حصادها" },
+          kg: "كغ هذا الأسبوع",
+          batches: "دفعات",
+          notYet: "الحصاد يبدأ بعد أسبوعين",
+        },
+        irrigation: {
+          label: "الري",
+          tones: { g: "الري منتظم", y: "قراءة تحتاج متابعة", r: "قراءة خارج الهدف", n: "لا ري اليوم" },
+          last: "آخر ري اليوم",
+          liters: "لتر",
+          reading: { g: "قراءة المحلول ضمن الهدف", y: "قراءة المحلول قريبة من الحد", r: "قراءة المحلول خارج الهدف", n: "لا قراءة اليوم" },
+        },
+        pests: {
+          label: "الآفات",
+          tones: { g: "سليمة", y: "تحت المراقبة", r: "فوق الحد", n: "لم تُفحص" },
+          lines: {
+            g: ["آخر فحص تحت الحد", "لا تحتاج شيئًا اليوم"],
+            y: ["الآفة قريبة من الحد", "تُفحص من جديد غدًا"],
+            r: ["آفة فوق الحد في آخر فحص", "تنتظر قرار علاج"],
+            n: ["لا تظهر خضراء قبل أن تُفحص", "في قائمة فحص اليوم"],
+          },
+        },
+      },
+    },
+    tour: {
+      title: "جولة في النظام",
+      lead: "شاشات حقيقية من مزرعة تجريبية. اختر قسمًا.",
+      tabs: [
+        { key: "dashboard", t: "لوحة التحكم", d: "كل الأقسام في صفحة واحدة: الإنتاج والحصاد والري والجودة وحالة كل الصوبات." },
+        { key: "production", t: "الإنتاج", d: "الإنتاج الفعلي مقابل الخطة لكل صوبة ولكل صنف، والتوقع حتى آخر الموسم." },
+        { key: "harvest", t: "الحصاد", d: "دفعات الحصاد بالوزن والعبوات، والحصاد اليومي، ونصيب كل عامل." },
+        { key: "irrigation", t: "الري والتسميد", d: "كم ماءً وسمادًا أخذت كل صوبة، وقراءات المحلول والصرف." },
+        { key: "inventory", t: "المخزن", d: "الأرصدة والدفعات وتواريخ الانتهاء، وتنبيه قبل النفاد." },
+        { key: "tasks", t: "المهام", d: "مهام العمال والفرق، ومن ينفّذ، وما الذي تأخر." },
+        { key: "quality", t: "الجودة", d: "فحص كل دفعة حصاد، ونسبة المرفوض وأسبابه." },
+        { key: "greenhouses", t: "الصوبات", d: "كل الصوبات على خريطة، بألوان حسب الحالة أو الإنتاج أو الحصاد أو الري." },
+        { key: "reports", t: "التقارير", d: "أكثر من 30 تقريرًا جاهزًا للطباعة أو Excel." },
+        { key: "assistant", t: "غُصن AI", d: "ملخص الصباح، وأسئلة عن مزرعتك بلغتك." },
+      ],
+    },
+    how: {
+      title: "يوم في المزرعة",
+      lead: "من الفجر حتى المساء: كل شخص يعرف ما عليه، وما يسجّله يصل إلى الآخرين.",
+      stops: [
+        { time: "6:30 ص", who: "مشرف العمال", t: "يوزّع العمل", d: "مهام اليوم تصل لكل فريق، ويرى ما تأخر.", icon: "work" },
+        { time: "8:00 ص", who: "المهندس الميداني", t: "يفحص ويسجّل العيّنات", d: "من هاتفه، فتصل حالة كل صوبة للمهندس الأول.", icon: "check" },
+        { time: "10:00 ص", who: "مسؤول الري", t: "يسقي ويسمّد", d: "والسماد يُخصم من المخزن وحده.", icon: "water" },
+        { time: "1:00 م", who: "مشرف الحصاد", t: "يحصد ويفحص الجودة", d: "كل دفعة تُضاف إلى الإنتاج مقابل الخطة.", icon: "harvest" },
+        { time: "6:00 م", who: "المدير", t: "يراجع اليوم", d: "كل ما سبق في شاشة واحدة.", icon: "summary" },
+      ],
+    },
+    features: {
+      title: "كل أقسام المزرعة تعمل معًا",
+      lead: "كل قسم يُفعّل حسب باقتك، وكل موظف يرى ما يخص عمله وفروعه فقط.",
+      items: [
+        { t: "الإنتاج", d: "الخطة مقابل الفعلي لكل صوبة، والتوقع حتى آخر الموسم." },
+        { t: "الحصاد والجودة", d: "دفعات الحصاد، وجودة كل دفعة، وما رُفض ولماذا." },
+        { t: "الري والتسميد", d: "كم ماءً وسمادًا أخذت كل صوبة، وقراءات المحلول." },
+        { t: "المخزن", d: "ما عندك، وما يقترب من النفاد أو انتهاء الصلاحية." },
+        { t: "العمال والمهام", d: "من يعمل ماذا، وساعات العمل، وما الذي تأخر." },
+        { t: "وقاية النبات", d: "الفحص اليومي، وقرارات العلاج، والرش بأمان." },
+      ],
+    },
+    erp: {
+      title: "لا ننافس نظام ERP عندك، نكمّله",
+      lead: "غُصن للتشغيل داخل المزرعة، ونظام ERP للموارد والمحاسبة. يتبادلان البيانات، فلا يُدخل أحد الشيء نفسه مرتين.",
+      ours: { t: "غُصن: التشغيل", d: "ما يحدث داخل الصوبات كل يوم", items: ["الفحص والعلاج", "الري والتسميد", "الحصاد والجودة", "العمال والمهام"] },
+      theirs: { t: "نظام ERP: الموارد", d: "يعمل مع", items: ["المحاسبة", "المشتريات والمبيعات", "الموظفون والرواتب", "الأصول"] },
+      toUs: "الأصناف",
+      toThem: "الاستهلاك والحصاد ومراكز التكلفة",
+      systems: [{ key: "odoo", name: "Odoo", status: "متاح الآن", ready: true }, { key: "sap", name: "SAP", status: "قريبًا", ready: false }, { key: "oracle", name: "Oracle", status: "قريبًا", ready: false }],
+    },
+    phone: {
+      title: "في يد المهندس داخل الصوبة",
+      lead: "يسجّل المهندس فحوصاته والرش والحصاد من هاتفه داخل الصوبة.",
+      points: ["أزرار كبيرة سهلة باليد الواحدة", "كل مهندس يرى صوباته فقط", "قرارات العلاج تصله مباشرة"],
+      alts: ["قائمة الصوبات في الهاتف", "شاشة وقاية النبات", "الشاشة الرئيسية للمهندس"],
+    },
+    ai: {
+      title: "اسأل غُصن AI",
+      lead: "مساعد ذكي بالذكاء الاصطناعي يجيبك عن مزرعتك بلغتك، من بيانات النظام نفسها.",
+      ask: [
+        { q: "كم حصدنا خلال آخر 30 يومًا؟", a: "حصدنا **12,518 كغ** خلال آخر 30 يومًا في **201** دفعة. أكثر صوبة إنتاجًا **C2-E3-04**." },
+        { q: "أين وصلنا من خطة الإنتاج؟", a: "الإنتاج الفعلي حتى اليوم **23.7 طن**، أي **58%** من المتوقع لهذا الوقت من الموسم." },
+        { q: "ما أهم ما يحتاج انتباهي اليوم؟", a: "عندك **8** مهام متأخرة، ومبيد رصيده منخفض، وصوبات تنتظر قرار علاج. ابدأ بالمهام المتأخرة." },
+      ],
+      typing: "غُصن يكتب",
+      note: "إجابات من مزرعة تجريبية",
+      points: ["يجيب من بيانات مزرعتك فقط", "لا يخمّن الأرقام", "القرار يبقى لك"],
+    },
+    plans: {
+      title: "باقة تناسب مزرعتك",
+      lead: "كل الباقات تشمل كل الأقسام وتطبيق الهاتف. اشتراك شهري، والسعر حسب حجم مزرعتك.",
+      items: [
+        { t: "الأساسية", d: "مزرعة واحدة", f: ["موقع واحد", "حتى 50 صوبة"], tunnels: 1 },
+        { t: "متعددة الفروع", d: "عدة مواقع", f: ["حتى 3 مواقع", "حتى 50 صوبة في كل موقع"], tunnels: 3 },
+        { t: "المؤسسية", d: "الشركات الكبيرة", f: ["مواقع بلا حد", "صوبات بلا حد"], tunnels: 6 },
+      ],
+      cta: "اسأل عن السعر",
+    },
+    contact: {
+      title: "جرّب غُصن على مزرعتك مجانًا",
+      lead: "نجهّز لك عرضًا على صوباتك ومحاصيلك الحقيقية.",
+      email: "راسلنا", whatsapp: "واتساب",
+    },
+    footer: "غُصن، نظام إدارة الصوب",
+  },
+  en: {
+    meta: {
+      title: "Ghosn: greenhouse management",
+      description: "Production, harvest, irrigation, store, workers and plant protection for your greenhouses, in one system on the web and on the engineer's phone.",
+    },
+    nav: { tour: "Tour", how: "A day on the farm", phone: "Phone app", ai: "Ghosn AI", plans: "Plans", demo: "Request a demo", otherLang: "العربية", otherHref: "/" },
+    hero: {
+      title: "Your whole farm on one screen",
+      lead: "Ghosn runs your greenhouses from planting to harvest: production, irrigation and fertigation, store, workers, quality and plant protection. From your office and from the engineer's phone on the farm.",
+      demo: "Request a demo",
+      tour: "See the system",
+      facts: ["Arabic and English", "A phone app for engineers", "Your data stays yours"],
+      viewBy: "Show greenhouses by",
+      tap: "Tap any greenhouse",
+      fieldLabel: "The farm's greenhouses",
+      mascotAlt: "Ghosn, the farm robot",
+      views: {
+        production: {
+          label: "Production",
+          tones: { g: "On plan", y: "Slightly behind plan", r: "Behind plan", n: "No growing cycle" },
+          crops: ["Tomato", "Cucumber", "Pepper", "Eggplant"],
+          stages: ["flowering", "fruiting", "harvest"],
+          stage: "stage:",
+          ofPlan: "of plan",
+          empty: "Ready for a new cycle",
+        },
+        harvest: {
+          label: "Harvest",
+          tones: { g: "Harvested this week", y: "Less than usual", r: "Harvest stopped", n: "Not harvesting yet" },
+          kg: "kg this week",
+          batches: "batches",
+          notYet: "Harvest starts in two weeks",
+        },
+        irrigation: {
+          label: "Irrigation",
+          tones: { g: "Irrigation on track", y: "A reading to watch", r: "Reading off target", n: "No irrigation today" },
+          last: "Last irrigation today",
+          liters: "L",
+          reading: { g: "Solution reading on target", y: "Solution reading near the limit", r: "Solution reading off target", n: "No reading today" },
+        },
+        pests: {
+          label: "Pests",
+          tones: { g: "Healthy", y: "Watch", r: "Above the limit", n: "Not checked" },
+          lines: {
+            g: ["Below the limit at the last check", "Nothing needed today"],
+            y: ["The pest is close to the limit", "Checked again tomorrow"],
+            r: ["A pest above the limit at the last check", "Waiting for a treatment decision"],
+            n: ["Never shown green before a check", "On today's checking list"],
+          },
+        },
+      },
+    },
+    tour: {
+      title: "A tour of the system",
+      lead: "Real screens from a demo farm. Pick a part.",
+      tabs: [
+        { key: "dashboard", t: "Dashboard", d: "Every part on one page: production, harvest, irrigation, quality and the state of every greenhouse." },
+        { key: "production", t: "Production", d: "Actual production against plan per greenhouse and variety, and the forecast to the end of the season." },
+        { key: "harvest", t: "Harvest", d: "Harvest batches by weight and containers, the daily harvest, and each worker's share." },
+        { key: "irrigation", t: "Irrigation", d: "How much water and fertilizer each greenhouse got, and solution and drainage readings." },
+        { key: "inventory", t: "Store", d: "Balances, lots and expiry dates, with an alert before anything runs out." },
+        { key: "tasks", t: "Tasks", d: "Tasks for workers and teams, who does them, and what is late." },
+        { key: "quality", t: "Quality", d: "A check on every harvest batch, the rejected share and why." },
+        { key: "greenhouses", t: "Greenhouses", d: "Every greenhouse on a map, coloured by condition, production, harvest or irrigation." },
+        { key: "reports", t: "Reports", d: "Over 30 reports ready to print or download to Excel." },
+        { key: "assistant", t: "Ghosn AI", d: "A morning briefing, and questions about your farm in your language." },
+      ],
+    },
+    how: {
+      title: "A day on the farm",
+      lead: "From dawn to evening: everyone knows their work, and what they record reaches the others.",
+      stops: [
+        { time: "6:30 AM", who: "Work supervisor", t: "Hands out the work", d: "The day's tasks reach every team; late ones stand out.", icon: "work" },
+        { time: "8:00 AM", who: "Field engineer", t: "Checks and records samples", d: "On the phone; each greenhouse's state reaches the senior engineer.", icon: "check" },
+        { time: "10:00 AM", who: "Irrigation lead", t: "Irrigates and fertigates", d: "Fertilizer comes out of the store by itself.", icon: "water" },
+        { time: "1:00 PM", who: "Harvest supervisor", t: "Harvests and checks quality", d: "Each batch adds up against the production plan.", icon: "harvest" },
+        { time: "6:00 PM", who: "Manager", t: "Reviews the day", d: "All of the above on one screen.", icon: "summary" },
+      ],
+    },
+    features: {
+      title: "Every part of the farm, working together",
+      lead: "Each part is switched on by your plan, and each employee sees only their own work and sites.",
+      items: [
+        { t: "Production", d: "Plan against actual per greenhouse, and the forecast to the end of the season." },
+        { t: "Harvest and quality", d: "Harvest batches, the quality of each, and what was rejected and why." },
+        { t: "Irrigation", d: "How much water and fertilizer each greenhouse got, and solution readings." },
+        { t: "Store", d: "What you have, and what is running low or about to expire." },
+        { t: "Workers and tasks", d: "Who is doing what, hours worked, and what is late." },
+        { t: "Plant protection", d: "Daily checks, treatment decisions, and safe spraying." },
+      ],
+    },
+    erp: {
+      title: "We don't compete with your ERP, we complete it",
+      lead: "Ghosn runs the operations inside the farm; your ERP runs resources and accounting. They exchange data, so nobody enters the same thing twice.",
+      ours: { t: "Ghosn: operations", d: "What happens inside the greenhouses every day", items: ["Checks and treatment", "Irrigation and fertigation", "Harvest and quality", "Workers and tasks"] },
+      theirs: { t: "ERP: resources", d: "Works with", items: ["Accounting", "Purchasing and sales", "Employees and payroll", "Assets"] },
+      toUs: "Products",
+      toThem: "Consumption, harvest and cost centres",
+      systems: [{ key: "odoo", name: "Odoo", status: "Available now", ready: true }, { key: "sap", name: "SAP", status: "Coming soon", ready: false }, { key: "oracle", name: "Oracle", status: "Coming soon", ready: false }],
+    },
+    phone: {
+      title: "In the engineer's hand, inside the greenhouse",
+      lead: "The engineer records checks, spraying and harvest on the phone inside the greenhouse.",
+      points: ["Big buttons, easy with one hand", "Each engineer sees only their greenhouses", "Treatment decisions reach them directly"],
+      alts: ["Greenhouse list on the phone", "Plant protection screen", "Engineer's home screen"],
+    },
+    ai: {
+      title: "Ask Ghosn AI",
+      lead: "A smart assistant powered by artificial intelligence that answers questions about your farm in your language, from the system's own data.",
+      ask: [
+        { q: "How much did we harvest in the last 30 days?", a: "We harvested **12,518 kg** in the last 30 days, in **201** batches. The most productive greenhouse was **C2-E3-04**." },
+        { q: "Where are we against the production plan?", a: "Actual production so far is **23.7 t**, which is **58%** of what was expected by this point in the season." },
+        { q: "What needs my attention today?", a: "You have **8** overdue tasks, one product running low, and greenhouses waiting for a treatment decision. Start with the overdue tasks." },
+      ],
+      typing: "Ghosn is typing",
+      note: "Answers from a demo farm",
+      points: ["Answers only from your farm's data", "Never guesses numbers", "The decision stays yours"],
+    },
+    plans: {
+      title: "A plan for your farm",
+      lead: "Every plan includes every part of the system and the phone app. Billed monthly, priced by the size of your farm.",
+      items: [
+        { t: "Starter", d: "One farm", f: ["One site", "Up to 50 greenhouses"], tunnels: 1 },
+        { t: "Multi-site", d: "Several sites", f: ["Up to 3 sites", "Up to 50 greenhouses per site"], tunnels: 3 },
+        { t: "Enterprise", d: "Large companies", f: ["Unlimited sites", "Unlimited greenhouses"], tunnels: 6 },
+      ],
+      cta: "Ask for a price",
+    },
+    contact: {
+      title: "Try Ghosn on your farm for free",
+      lead: "We prepare a demo with your own greenhouses and crops.",
+      email: "Email us", whatsapp: "WhatsApp",
+    },
+    footer: "Ghosn, greenhouse management system",
+  },
+} as const;
+
+export type Content = (typeof content)[Lang];

@@ -20,7 +20,6 @@ import { DaySun } from "@/components/day-sun";
 import { HeroField } from "@/components/hero-field";
 import { Tour } from "@/components/tour";
 import { content, type Lang } from "@/content";
-import { withBase } from "@/base";
 import { contact } from "@/site.config";
 
 const FEATURE_ICONS = [ChartLineUp, Basket, Drop, Package, UsersThree, BugBeetle];
@@ -49,7 +48,7 @@ function ErpBox({ side, ours, systems }: { side: Side; ours?: boolean; systems?:
       {ours && (
         <div className="mt-4 flex h-[92px] items-center justify-center rounded-xl border bg-card">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={withBase("/ghosn-logo3-320.webp")} alt="غُصن ERP" width={320} height={239} className="h-[76px] w-auto" />
+          <img src="/ghosn-logo3-320.webp" alt="غُصن" width={320} height={244} className="h-[76px] w-auto" />
         </div>
       )}
       {systems && (
@@ -57,7 +56,7 @@ function ErpBox({ side, ours, systems }: { side: Side; ours?: boolean; systems?:
           {systems.map((s) => (
             <li key={s.key} className="flex flex-col items-center gap-2 rounded-xl border bg-card px-2 py-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={withBase(`/logos/${s.key}.svg`)} alt={s.name} width={96} height={32} className="h-7 w-auto max-w-[88%] object-contain sm:h-8" />
+              <img src={`/logos/${s.key}.svg`} alt={s.name} width={96} height={32} className="h-7 w-auto max-w-[88%] object-contain sm:h-8" />
               <span className={cx("rounded-full px-2 py-0.5 text-[12px] font-bold", s.ready ? "bg-st-green-bg text-st-green" : "bg-muted text-muted-foreground")}>{s.status}</span>
             </li>
           ))}
@@ -117,13 +116,13 @@ export function Site({ lang }: { lang: Lang }) {
   ];
 
   return (
-    <div className="min-h-screen [&_section]:scroll-mt-20">
+    <div className="min-h-screen [&_section]:scroll-mt-24">
       {/* ---------- header ---------- */}
       <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
-          <a href={withBase(lang === "ar" ? "/" : "/en/")} className="shrink-0">
+        <div className="mx-auto flex h-[76px] max-w-6xl items-center gap-4 px-4 sm:px-6">
+          <a href={lang === "ar" ? "/" : "/en/"} className="shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={withBase("/ghosn-logo3-320.webp")} alt="غُصن ERP" width={84} height={63} className="h-auto w-[84px]" />
+            <img src="/ghosn-logo3-320.webp" alt="غُصن" width={76} height={58} className="my-2 h-auto w-[76px]" />
           </a>
           <nav className="hidden flex-1 items-center justify-center gap-1 lg:flex">
             {nav.map(([href, label]) => (
@@ -133,7 +132,7 @@ export function Site({ lang }: { lang: Lang }) {
             ))}
           </nav>
           <div className="ms-auto flex items-center gap-2 lg:ms-0">
-            <a href={withBase(c.nav.otherHref)} hrefLang={lang === "ar" ? "en" : "ar"} className="rounded-full px-3 py-1.5 text-[15px] text-muted-foreground hover:text-foreground">
+            <a href={c.nav.otherHref} hrefLang={lang === "ar" ? "en" : "ar"} className="rounded-full px-3 py-1.5 text-[15px] text-muted-foreground hover:text-foreground">
               {c.nav.otherLang}
             </a>
             <a href="#contact" className="rounded-full bg-primary px-4 py-2 text-[15px] font-bold text-primary-foreground shadow-soft transition-colors hover:bg-primary/90">
@@ -228,9 +227,9 @@ export function Site({ lang }: { lang: Lang }) {
               <Ticks items={c.phone.points} />
             </div>
             <div className="flex items-end justify-center pb-6">
-              <Phone src={withBase("/shots/phone-protection.webp")} alt={c.phone.alts[1]} className="translate-y-6 -rotate-6 ltr:rotate-6" />
-              <Phone src={withBase("/shots/phone-farm.webp")} alt={c.phone.alts[0]} className="relative z-10 -mx-5 sm:-mx-8" />
-              <Phone src={withBase("/shots/phone-home.webp")} alt={c.phone.alts[2]} className="translate-y-6 rotate-6 ltr:-rotate-6" />
+              <Phone src="/shots/phone-protection.webp" alt={c.phone.alts[1]} className="translate-y-6 -rotate-6 ltr:rotate-6" />
+              <Phone src="/shots/phone-farm.webp" alt={c.phone.alts[0]} className="relative z-10 -mx-5 sm:-mx-8" />
+              <Phone src="/shots/phone-home.webp" alt={c.phone.alts[2]} className="translate-y-6 rotate-6 ltr:-rotate-6" />
             </div>
           </div>
         </section>
@@ -324,7 +323,7 @@ export function Site({ lang }: { lang: Lang }) {
               )}
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={withBase("/ghosn-ai.webp")} alt="" width={360} height={485} className="pointer-events-none absolute -bottom-6 end-8 hidden h-auto w-[190px] drop-shadow-xl md:block" />
+            <img src="/ghosn-ai.webp" alt="" width={360} height={485} className="pointer-events-none absolute -bottom-6 end-8 hidden h-auto w-[190px] drop-shadow-xl md:block" />
           </div>
         </section>
       </main>
@@ -333,7 +332,7 @@ export function Site({ lang }: { lang: Lang }) {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-[15px] text-muted-foreground sm:px-6">
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={withBase("/ghosn-logo3-320.webp")} alt="" width={64} height={48} className="h-auto w-[64px]" />
+            <img src="/ghosn-logo3-320.webp" alt="" width={64} height={49} className="h-auto w-[64px]" />
             <span>{c.footer}</span>
           </div>
           <bdi>© {new Date().getFullYear()}</bdi>

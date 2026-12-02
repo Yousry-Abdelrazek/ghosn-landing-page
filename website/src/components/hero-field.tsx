@@ -6,7 +6,6 @@
 import { useEffect, useRef, useState } from "react";
 
 import type { Content, Tone, ViewKey } from "@/content";
-import { withBase } from "@/base";
 
 const VIEWS: ViewKey[] = ["production", "harvest", "irrigation", "pests"];
 const T = (s: string) => s.split("") as Tone[];
@@ -123,7 +122,7 @@ export function HeroField({ c, lang }: { c: Content["hero"]; lang: "ar" | "en" }
         </ul>
       </figcaption>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={withBase("/ghosn-ai.webp")} alt={c.mascotAlt} width={360} height={485} className="lp-bob pointer-events-none absolute -bottom-4 end-0 z-20 h-auto w-[112px] select-none drop-shadow-lg sm:end-2 sm:w-[150px]" />
+      <img src="/ghosn-ai.webp" alt={c.mascotAlt} width={360} height={485} className="lp-bob pointer-events-none absolute -bottom-4 end-0 z-20 h-auto w-[112px] select-none drop-shadow-lg sm:end-2 sm:w-[150px]" />
     </figure>
   );
 }

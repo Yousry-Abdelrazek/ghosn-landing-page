@@ -5,7 +5,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 
 import type { Content } from "@/content";
-import { withBase } from "@/base";
 
 type Ai = Content["ai"];
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
@@ -64,13 +63,13 @@ export function AiChat({ c }: { c: Ai }) {
   return (
     <figure className="relative mt-16 rounded-[28px] border bg-card p-5 pt-8 shadow-float sm:p-8 lg:mt-0">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={withBase("/ghosn-ai.webp")} alt="" width={360} height={485} className={cx("pointer-events-none absolute -top-24 start-6 h-auto w-[104px] drop-shadow-lg", (thinking || !done) && "lp-bob-fast")} />
+      <img src="/ghosn-ai.webp" alt="" width={360} height={485} className={cx("pointer-events-none absolute -top-24 start-6 h-auto w-[104px] drop-shadow-lg", (thinking || !done) && "lp-bob-fast")} />
       <div className="flex justify-end">
         <p key={picked} className="lp-line max-w-[85%] rounded-2xl rounded-se-sm bg-primary px-4 py-3 text-[16.5px] leading-7 text-primary-foreground">{c.ask[picked].q}</p>
       </div>
       <div className="mt-4 flex min-h-[7.5rem] items-start gap-3" aria-live="polite">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={withBase("/ghosn-ai-head.webp")} alt="" width={96} height={96} className="size-11 shrink-0 rounded-full bg-st-green-bg object-cover" />
+        <img src="/ghosn-ai-head.webp" alt="" width={96} height={96} className="size-11 shrink-0 rounded-full bg-st-green-bg object-cover" />
         <p className="rounded-2xl rounded-ss-sm bg-muted px-4 py-3 text-[16.5px] leading-8">
           {thinking ? (
             <span className="flex items-center gap-2 text-[14.5px] text-muted-foreground">
